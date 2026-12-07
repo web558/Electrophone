@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electro Phone | Luxury Gold & Black Edition</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --bg-deep: #09090b;
+            --card-bg: #18181b;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --border: #27272a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-deep); color: var(--text-main); line-height: 1.6; direction: ltr; text-align: left; }
+
+        /* Header */
+        header {
+            background: rgba(9, 9, 11, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container { max-width: 1300px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .brand { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; font-weight: 800; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-box { width: 42px; height: 42px; border: 2px solid var(--gold); border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(212, 175, 55, 0.1); }
+        .nav-btns { display: flex; gap: 12px; }
+        
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #000;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-outline:hover { background: rgba(212, 175, 55, 0.1); }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1400&auto=format&fit=crop') center/cover;
+            text-align: center;
+            padding: 3.5rem 1rem;
+            border-bottom: 2px solid var(--gold);
+            margin-bottom: 2rem;
+        }
+        .hero h1 { font-size: 2.3rem; margin-bottom: 0.5rem; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { color: var(--text-muted); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+
+        /* Controls */
+        .controls { max-width: 1200px; margin: 0 auto 2rem; padding: 0 1rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+        .search-input {
+            flex: 1; min-width: 250px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            color: white;
+            outline: none;
+            font-size: 0.95rem;
+        }
+        .search-input:focus { border-color: var(--gold); }
+        .cats { display: flex; gap: 8px; flex-wrap: wrap; }
+        .cat-chip {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .cat-chip.active, .cat-chip:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+
+        /* Products Grid */
+        .main-container { max-width: 1200px; margin: 0 auto 4rem; padding: 0 1rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.5rem; }
+        
+        .product-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .product-card:hover { transform: translateY(-5px); border-color: var(--gold); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15); }
+        .product-badge { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.85); color: var(--gold); border: 1px solid var(--gold); padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; z-index: 2; }
+        .clickable-area { cursor: pointer; }
+        .product-card img { width: 100%; height: 210px; object-fit: cover; background: #000; transition: 0.3s; }
+        .clickable-area:hover img { opacity: 0.85; }
+        .card-content { padding: 1.2rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .card-rating { font-size: 0.85rem; color: var(--gold); margin-bottom: 0.4rem; }
+        .product-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.8rem; }
+        .product-price { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+
+        /* Admin Panel */
+        #admin-panel {
+            display: none;
+            background: var(--card-bg);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+        .admin-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; }
+        @media(max-width: 768px) { .admin-layout { grid-template-columns: 1fr; } }
+        
+        .form-control { margin-bottom: 1rem; text-align: left; }
+        .form-control label { display: block; font-weight: 600; margin-bottom: 0.4rem; font-size: 0.9rem; color: var(--gold); }
+        .form-control input, .form-control select, .form-control textarea {
+            width: 100%; background: var(--bg-deep); border: 1px solid var(--border); padding: 0.7rem; border-radius: 8px; color: white; outline: none;
+        }
+        .form-control input:focus, .form-control textarea:focus { border-color: var(--gold); }
+        
+        .admin-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+        .admin-table th, .admin-table td { padding: 0.75rem; border-bottom: 1px solid var(--border); }
+        .btn-danger { background: #ef4444; color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+        .btn-warning { background: #f59e0b; color: white; border: none; padding: 4px 10px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; margin-right: 4px; }
+
+        /* Footer (مستوحى من الصورة التصميمية) */
+        footer {
+            background: var(--card-bg);
+            border-top: 1px solid var(--border);
+            padding: 3rem 5% 1.5rem;
+            margin-top: 4rem;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+        @media(max-width: 768px) { .footer-container { grid-template-columns: 1fr; } }
+        
+        .footer-col h3 { color: var(--gold); font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+        .footer-col p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+        .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: 0.2s; }
+        .footer-links a:hover { color: var(--gold); }
+        
+        .footer-socials { display: flex; gap: 12px; margin-top: 0.5rem; }
+        .social-icon {
+            width: 38px; height: 38px; border: 1px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); text-decoration: none; font-size: 1rem; transition: 0.3s; background: rgba(212,175,55,0.05);
+        }
+        .social-icon:hover { background: var(--gold); color: black; }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Modals */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(6px); z-index: 2000; justify-content: center; align-items: center; padding: 1rem;
+        }
+        .modal.active { display: flex; }
+        .modal-box {
+            background: var(--card-bg); border: 1px solid var(--gold); width: 100%; max-width: 500px; border-radius: 16px; padding: 1.5rem; max-height: 90vh; overflow-y: auto; text-align: left; position: relative;
+        }
+        .details-modal-box { max-width: 850px; padding: 2rem; }
+        .close-modal-x { position: absolute; top: 15px; right: 15px; background: var(--border); color: white; border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+        .close-modal-x:hover { background: var(--gold); color: black; }
+        
+        .product-top-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 2rem; }
+        @media(max-width: 700px) { .product-top-grid { grid-template-columns: 1fr; } }
+        .detail-img { width: 100%; height: 280px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+        
+        .reviews-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+        .rating-summary-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; background: var(--bg-deep); padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1.5rem; }
+        @media(max-width: 600px) { .rating-summary-grid { grid-template-columns: 1fr; } }
+        
+        .big-score { font-size: 2.8rem; font-weight: 800; color: var(--gold); line-height: 1; }
+        .bar-row { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; margin-bottom: 5px; }
+        .bar-bg { flex: 1; height: 8px; background: var(--border); border-radius: 10px; overflow: hidden; }
+        .bar-fill { height: 100%; background: var(--gold); border-radius: 10px; }
+
+        .review-card { background: var(--bg-deep); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; margin-bottom: 1rem; }
+        .review-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }
+        .verified-badge { color: #10b981; font-size: 0.8rem; font-weight: 600; margin-left: 8px; }
+        .review-title { font-weight: 700; font-size: 1rem; margin-bottom: 0.3rem; color: var(--text-main); }
+        .review-body { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+        .review-date { font-size: 0.75rem; color: #71717a; }
+
+        #write-review-box { display: none; background: var(--bg-deep); border: 1px solid var(--gold); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.5rem; }
+
+        .cart-item-row { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
+        .qty-box { display: flex; align-items: center; gap: 8px; }
+        .qty-btn { background: var(--border); color: white; border: none; width: 26px; height: 26px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .client-inputs input { width: 100%; background: var(--bg-deep); border: 1px solid var(--border); padding: 0.6rem; border-radius: 6px; color: white; margin-bottom: 0.6rem; outline: none; }
+        .client-inputs input:focus { border-color: var(--gold); }
+        #invoice-pdf-container { background: #ffffff; color: #000; padding: 2rem; border-radius: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-container">
+        <div class="brand">
+            <div class="logo-box">⚡</div>
+            <span>Electro Phone</span>
+        </div>
+        <div class="nav-btns">
+            <button class="btn-outline" onclick="openAdmin()">⚙️ Admin</button>
+            <button class="btn-gold" onclick="toggleModal('cart-modal')">🛒 Panier (<span id="cart-counter">0</span>)</button>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Appareils Intelligents & Accessoires de Luxe</h1>
+    <p>Cliquez sur n'importe quel produit pour voir ses détails complets et les avis de nos clients</p>
+</section>
+
+<div class="controls">
+    <input type="text" id="search-box" class="search-input" placeholder="Rechercher un produit..." oninput="filterGrid()">
+    <div class="cats" id="cat-filters">
+        <button class="cat-chip active" onclick="setCategory('Tous', this)">Tous</button>
+        <button class="cat-chip" onclick="setCategory('Smartphones', this)">Smartphones</button>
+        <button class="cat-chip" onclick="setCategory('Montres', this)">Montres</button>
+        <button class="cat-chip" onclick="setCategory('Accessoires', this)">Accessoires</button>
+    </div>
+</div>
+
+<div class="main-container">
+    <!-- Panneau Admin -->
+    <div id="admin-panel">
+        <div class="admin-header">
+            <h2 style="color: var(--gold);">🛠️ Panneau d'Administration</h2>
+            <button class="btn-danger" onclick="document.getElementById('admin-panel').style.display='none'">Fermer ✕</button>
+        </div>
+        <div class="admin-layout">
+            <div>
+                <h3 style="margin-bottom: 1rem; color: var(--text-main);">➕ Ajouter un produit</h3>
+                <form onsubmit="addNewProduct(event)">
+                    <div class="form-control">
+                        <label>Nom du produit</label>
+                        <input type="text" id="p-name" required placeholder="Ex: iPhone 17 Pro Max">
+                    </div>
+                    <div class="form-control">
+                        <label>Catégorie</label>
+                        <select id="p-cat">
+                            <option value="Smartphones">Smartphones</option>
+                            <option value="Montres">Montres</option>
+                            <option value="Accessoires">Accessoires</option>
+                        </select>
+                    </div>
+                    <div class="form-control">
+                        <label>Prix (DH)</label>
+                        <input type="number" id="p-price" required placeholder="Ex: 9500">
+                    </div>
+                    <div class="form-control">
+                        <label>Description détaillée</label>
+                        <input type="text" id="p-desc" required placeholder="Ex: 512GB - Écran OLED - Garantie 1 an">
+                    </div>
+                    <div class="form-control">
+                        <label>Image (Fichier ou URL)</label>
+                        <input type="file" id="p-file" accept="image/*" style="margin-bottom: 5px;">
+                        <input type="url" id="p-url" placeholder="Ou coller le lien de l'image ici">
+                    </div>
+                    <button type="submit" class="btn-gold" style="width: 100%; justify-content: center;">Enregistrer 💾</button>
+                </form>
+            </div>
+            <div style="overflow-x: auto;">
+                <h3 style="margin-bottom: 1rem; color: var(--text-main);">📦 Stock Actuel</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr style="color: var(--gold);">
+                            <th>Produit</th>
+                            <th>Prix</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grille des produits -->
+    <div class="grid" id="products-grid"></div>
+</div>
+
+<!-- Footer (التصميم السفلي المضاف بناءً على طلبك) -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-col">
+            <h3>Electro Phone ⚡</h3>
+            <p>Votre destination pour les smartphones, montres connectées et accessoires électroniques au meilleur prix au Maroc.</p>
+        </div>
+        <div class="footer-col">
+            <h3>Liens rapides</h3>
+            <ul class="footer-links">
+                <li><a href="#" onclick="setCategory('Tous', document.querySelector('.cat-chip')); return false;">Accueil</a></li>
+                <li><a href="#" onclick="setCategory('Smartphones', document.querySelectorAll('.cat-chip')[1]); return false;">Smartphones</a></li>
+                <li><a href="#" onclick="setCategory('Montres', document.querySelectorAll('.cat-chip')[2]); return false;">Montres</a></li>
+                <li><a href="#" onclick="setCategory('Accessoires', document.querySelectorAll('.cat-chip')[3]); return false;">Accessoires</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h3>Service client & Suivez-nous</h3>
+            <p style="font-size: 0.85rem; margin-bottom: 0.5rem;">Contact direct & Assistance au Maroc</p>
+            <div class="footer-socials">
+                <a href="https://wa.me/212600000000" target="_blank" class="social-icon" title="WhatsApp">💬</a>
+                <a href="#" class="social-icon" title="Facebook">f</a>
+                <a href="#" class="social-icon" title="Instagram">📷</a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2026 Electro Phone. Tous droits réservés.
+    </div>
+</footer>
+
+<!-- Modal Détails du Produit & Avis Clients -->
+<div class="modal" id="details-modal">
+    <div class="modal-box details-modal-box">
+        <button class="close-modal-x" onclick="toggleModal('details-modal')">✕</button>
+        
+        <div class="product-top-grid">
+            <div>
+                <img id="det-img" class="detail-img" src="" alt="">
+            </div>
+            <div style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                    <span id="det-cat" style="color: var(--gold); font-size: 0.85rem; font-weight: 700; text-transform: uppercase;"></span>
+                    <h2 id="det-title" style="font-size: 1.8rem; margin: 0.3rem 0;"></h2>
+                    <div id="det-stars-top" style="color: var(--gold); font-size: 1rem; margin-bottom: 0.8rem;"></div>
+                    <div id="det-price" style="font-size: 1.7rem; font-weight: 800; color: var(--gold); margin-bottom: 1rem;"></div>
+                    <p id="det-desc" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;"></p>
+                </div>
+                <button id="det-add-btn" class="btn-gold" style="width: 100%; justify-content: center; padding: 0.9rem; font-size: 1.05rem;">🛒 Ajouter au panier</button>
+            </div>
+        </div>
+
+        <div>
+            <div class="reviews-header">
+                <h3 style="font-size: 1.3rem;">Avis Clients (Customer Reviews)</h3>
+                <button class="btn-outline" onclick="toggleReviewForm()">✍️ Écrire un avis</button>
+            </div>
+
+            <div id="write-review-box">
+                <h4 style="color: var(--gold); margin-bottom: 0.8rem;">Partagez votre expérience avec ce produit</h4>
+                <form onsubmit="submitReview(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-control">
+                            <label>Votre Nom</label>
+                            <input type="text" id="rev-author" required placeholder="Ex: Youssef M.">
+                        </div>
+                        <div class="form-control">
+                            <label>Note (Étoiles)</label>
+                            <select id="rev-rating">
+                                <option value="5">⭐⭐⭐⭐⭐ (5/5 - Excellent)</option>
+                                <option value="4">⭐⭐⭐⭐ (4/5 - Très bien)</option>
+                                <option value="3">⭐⭐⭐ (3/5 - Moyen)</option>
+                                <option value="2">⭐⭐ (2/5 - Passable)</option>
+                                <option value="1">⭐ (1/5 - Déçu)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-control">
+                        <label>Titre de l'avis</label>
+                        <input type="text" id="rev-title" required placeholder="Ex: Qualité incroyable et livraison rapide !">
+                    </div>
+                    <div class="form-control">
+                        <label>Votre commentaire</label>
+                        <textarea id="rev-comment" rows="3" required placeholder="Décrivez ce que vous avez aimé..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-gold">Publier l'avis</button>
+                </form>
+            </div>
+
+            <div class="rating-summary-grid">
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                    <div class="big-score" id="avg-score">4.8</div>
+                    <div id="avg-stars" style="color: var(--gold); font-size: 1.2rem; margin: 0.3rem 0;">⭐⭐⭐⭐⭐</div>
+                    <div style="color: var(--text-muted); font-size: 0.85rem;" id="total-reviews-count">Basé sur 3 avis</div>
+                </div>
+                <div id="rating-bars-container"></div>
+            </div>
+
+            <div id="reviews-list-container"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal du Panier -->
+<div class="modal" id="cart-modal">
+    <div class="modal-box">
+        <h2 style="color: var(--gold); margin-bottom: 1rem;">🛒 Panier d'achats</h2>
+        <div id="cart-items-box"></div>
+        <div style="text-align: right; font-size: 1.25rem; font-weight: 800; color: var(--gold); margin: 1rem 0;">
+            Total : <span id="cart-total-val">0</span> DH
+        </div>
+
+        <div class="client-inputs">
+            <h4 style="margin-bottom: 0.5rem; color: var(--text-muted);">Informations de livraison et facture :</h4>
+            <input type="text" id="cli-name" placeholder="Nom complet">
+            <input type="text" id="cli-city" placeholder="Ville et adresse">
+            <input type="tel" id="cli-phone" placeholder="Numéro de téléphone">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 1rem;">
+            <button class="btn-gold" style="justify-content: center; padding: 0.8rem;" onclick="sendWhatsAppOrder()">Commander via WhatsApp 💬</button>
+            <button class="btn-outline" style="justify-content: center; padding: 0.8rem;" onclick="downloadPDFInvoice()">Télécharger la facture PDF 📄</button>
+            <button style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; padding: 0.5rem;" onclick="toggleModal('cart-modal')">Continuer mes achats</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal de la Facture PDF -->
+<div class="modal" id="pdf-modal">
+    <div class="modal-box" style="max-width: 600px;">
+        <div id="invoice-pdf-container">
+            <div style="display: flex; justify-content: space-between; border-bottom: 2px solid #d4af37; padding-bottom: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <h2 style="color: #111; margin-bottom: 2px;">ELECTRO PHONE</h2>
+                    <p style="font-size: 0.8rem; color: #555;">Magasin de smartphones et accessoires</p>
+                </div>
+                <div style="text-align: right; font-size: 0.85rem; color: #333;">
+                    <div>Facture N° : <strong id="inv-num"></strong></div>
+                    <div>Date : <span id="inv-date"></span></div>
+                </div>
+            </div>
+            <div style="font-size: 0.9rem; margin-bottom: 1.2rem; background: #f9f9f9; padding: 10px; border-radius: 6px;">
+                <strong>Client :</strong> <span id="inv-name"></span><br>
+                <strong>Ville :</strong> <span id="inv-city"></span> | <strong>Téléphone :</strong> <span id="inv-phone"></span>
+            </div>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-bottom: 1.5rem; text-align: left;">
+                <thead>
+                    <tr style="background: #111; color: #d4af37;">
+                        <th style="padding: 8px;">Produit</th>
+                        <th style="padding: 8px; text-align: center;">Qté</th>
+                        <th style="padding: 8px; text-align: right;">Total</th>
+                    </tr>
+                </thead>
+                <tbody id="inv-tbody"></tbody>
+            </table>
+            <div style="text-align: right; font-size: 1.2rem; font-weight: bold; border-top: 2px solid #111; padding-top: 0.5rem;">
+                Montant Total : <span id="inv-total-price"></span> DH
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 1rem;">
+            <button class="btn-gold" style="flex: 1; justify-content: center;" onclick="triggerPDFDownload()">Enregistrer le fichier 📥</button>
+            <button class="btn-outline" style="flex: 1; justify-content: center;" onclick="toggleModal('pdf-modal')">Fermer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ADMIN_SECRET = "1234";
+    const PHONE_NUMBER = "212600000000";
+
+    const defaultItems = [
+        { 
+            id: 1, 
+            name: "Samsung Galaxy A16", 
+            cat: "Smartphones", 
+            price: 1850, 
+            desc: "Écran Super AMOLED 6.7 pouces • 128GB Stockage / 6GB RAM • Caméra 50MP haute précision et batterie longue durée 5000mAh.", 
+            img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&auto=format&fit=crop",
+            reviews: [
+                { author: "Mehdi B.", rating: 5, title: "Excellent rapport qualité/prix !", comment: "Téléphone très fluide, l'écran AMOLED est magnifique et la batterie tient facilement 2 jours.", date: "12 Nov 2026" },
+                { author: "Salma K.", rating: 5, title: "Livraison rapide à Fès", comment: "Produit original scellé, service client très professionnel. Je recommande vivement.", date: "28 Nov 2026" },
+                { author: "Omar T.", rating: 4, title: "Très satisfait", comment: "Bon smartphone pour le quotidien et les réseaux sociaux.", date: "02 Déc 2026" }
+            ]
+        },
+        { 
+            id: 2, 
+            name: "Oraimo Watch 4 Plus", 
+            cat: "Montres", 
+            price: 350, 
+            desc: "Appels Bluetooth HD • Résistance à l'eau IP68 • Suivi cardiaque et sommeil 24h/24 • Autonomie jusqu'à 7 jours.", 
+            img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop",
+            reviews: [
+                { author: "Amine R.", rating: 5, title: "Design élégant et batterie au top", comment: "La qualité des appels Bluetooth est surprenante pour ce prix. Très content de mon achat.", date: "19 Nov 2026" },
+                { author: "Nadia H.", rating: 5, title: "Super montre connectée", comment: "Facile à connecter avec l'application Oraimo Health, très légère au poignet.", date: "01 Déc 2026" }
+            ]
+        },
+        { 
+            id: 3, 
+            name: "Chargeur rapide 25W", 
+            cat: "Accessoires", 
+            price: 150, 
+            desc: "Technologie Super Fast Charging 25W • Protection contre la surchauffe • Livré avec câble Type-C vers Type-C renforcé.", 
+            img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600&auto=format&fit=crop",
+            reviews: [
+                { author: "Karim L.", rating: 5, title: "Charge ultra rapide", comment: "Charge mon Samsung de 0 à 100% en un peu plus d'une heure. Ne chauffe pas du tout.", date: "25 Nov 2026" }
+            ]
+        },
+        { 
+            id: 4, 
+            name: "Écouteurs sans fil Pro", 
+            cat: "Accessoires", 
+            price: 240, 
+            desc: "Réduction active du bruit • Son Hi-Fi Bass Boost • Boîtier de charge magnétique • Commandes tactiles intelligentes.", 
+            img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop",
+            reviews: [
+                { author: "Yassine D.", rating: 5, title: "Son pur et basses puissantes", comment: "Très confortables dans les oreilles, parfaits pour le sport et les appels.", date: "04 Déc 2026" }
+            ]
+        }
+    ];
+
+    let storeProducts = JSON.parse(localStorage.getItem("electro_gold_v2")) || defaultItems;
+    let shoppingCart = [];
+    let activeCat = "Tous";
+    let currentOpenedProductId = null;
+
+    function persistStore() {
+        localStorage.setItem("electro_gold_v2", JSON.stringify(storeProducts));
+    }
+
+    function getAverageRating(reviews) {
+        if (!reviews || reviews.length === 0) return { avg: "5.0", count: 0 };
+        const sum = reviews.reduce((acc, r) => acc + r.rating, 0);
+        return { avg: (sum / reviews.length).toFixed(1), count: reviews.length };
+    }
+
+    function renderStore() {
+        const query = document.getElementById("search-box").value.toLowerCase();
+        const results = storeProducts.filter(item => {
+            const matchC = activeCat === "Tous" || item.cat === activeCat;
+            const matchS = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+            return matchC && matchS;
+        });
+
+        const grid = document.getElementById("products-grid");
+        grid.innerHTML = results.map(item => {
+            const stats = getAverageRating(item.reviews);
+            return `
+            <div class="product-card">
+                <span class="product-badge">${item.cat}</span>
+                <div class="clickable-area" onclick="openProductDetails(${item.id})">
+                    <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300x200?text=Electro+Phone'">
+                </div>
+                <div class="card-content">
+                    <div class="clickable-area" onclick="openProductDetails(${item.id})">
+                        <div class="product-title">${item.name}</div>
+                        <div class="card-rating">⭐ ${stats.avg} <span style="color:var(--text-muted); font-size:0.8rem;">(${stats.count} avis)</span></div>
+                        <div class="product-desc">${item.desc.substring(0, 65)}...</div>
+                    </div>
+                    <div class="card-footer">
+                        <span class="product-price">${item.price} DH</span>
+                        <button class="btn-gold" onclick="addToCart(${item.id})">+ Ajouter</button>
+                    </div>
+                </div>
+            </div>
+        `}).join("");
+
+        renderAdminTableData();
+    }
+
+    function openProductDetails(id) {
+        currentOpenedProductId = id;
+        const prod = storeProducts.find(p => p.id === id);
+        if (!prod) return;
+        if (!prod.reviews) prod.reviews = [];
+
+        document.getElementById("det-img").src = prod.img;
+        document.getElementById("det-cat").innerText = prod.cat;
+        document.getElementById("det-title").innerText = prod.name;
+        document.getElementById("det-price").innerText = prod.price + " DH";
+        document.getElementById("det-desc").innerText = prod.desc;
+        
+        const addBtn = document.getElementById("det-add-btn");
+        addBtn.onclick = () => {
+            addToCart(prod.id);
+            toggleModal('details-modal');
+            toggleModal('cart-modal');
+        };
+
+        document.getElementById("write-review-box").style.display = "none";
+        renderReviewsSection(prod);
+        toggleModal('details-modal');
+    }
+
+    function renderReviewsSection(prod) {
+        const reviews = prod.reviews || [];
+        const stats = getAverageRating(reviews);
+        
+        document.getElementById("det-stars-top").innerHTML = `⭐⭐⭐⭐⭐ <strong>${stats.avg}</strong> <span style="color:var(--text-muted)">(${stats.count} avis clients)</span>`;
+        document.getElementById("avg-score").innerText = stats.avg;
+        document.getElementById("total-reviews-count").innerText = `Basé sur ${stats.count} avis`;
+
+        const barsContainer = document.getElementById("rating-bars-container");
+        let barsHTML = "";
+        for (let star = 5; star >= 1; star--) {
+            const countForStar = reviews.filter(r => r.rating === star).length;
+            const pct = reviews.length > 0 ? Math.round((countForStar / reviews.length) * 100) : (star === 5 ? 100 : 0);
+            barsHTML += `
+                <div class="bar-row">
+                    <span style="width: 55px;">${star} étoiles</span>
+                    <div class="bar-bg"><div class="bar-fill" style="width: ${pct}%;"></div></div>
+                    <span style="width: 30px; text-align: right; color: var(--text-muted);">${countForStar}</span>
+                </div>
+            `;
+        }
+        barsContainer.innerHTML = barsHTML;
+
+        const listContainer = document.getElementById("reviews-list-container");
+        if (reviews.length === 0) {
+            listContainer.innerHTML = "<p style='color:var(--text-muted); text-align:center; padding:1rem;'>Aucun avis pour le moment. Soyez le premier à donner votre avis !</p>";
+        } else {
+            listContainer.innerHTML = reviews.map(r => `
+                <div class="review-card">
+                    <div class="review-top">
+                        <div>
+                            <span style="color:var(--gold);">${"⭐".repeat(r.rating)}</span>
+                            <span class="verified-badge">✔ Achat vérifié</span>
+                        </div>
+                        <span class="review-date">${r.date}</span>
+                    </div>
+                    <div class="review-title">${r.title}</div>
+                    <div class="review-body">${r.comment}</div>
+                    <div style="font-size: 0.8rem; color: var(--gold); font-weight: 600;">Par ${r.author}</div>
+                </div>
+            `).join("");
+        }
+    }
+
+    function toggleReviewForm() {
+        const box = document.getElementById("write-review-box");
+        box.style.display = box.style.display === "block" ? "none" : "block";
+    }
+
+    function submitReview(e) {
+        e.preventDefault();
+        const prod = storeProducts.find(p => p.id === currentOpenedProductId);
+        if (!prod) return;
+
+        const newRev = {
+            author: document.getElementById("rev-author").value,
+            rating: Number(document.getElementById("rev-rating").value),
+            title: document.getElementById("rev-title").value,
+            comment: document.getElementById("rev-comment").value,
+            date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' })
+        };
+
+        prod.reviews.unshift(newRev);
+        persistStore();
+        renderReviewsSection(prod);
+        renderStore();
+        e.target.reset();
+        document.getElementById("write-review-box").style.display = "none";
+        alert("Merci ! Votre avis a été publié avec succès.");
+    }
+
+    function setCategory(cat, el) {
+        activeCat = cat;
+        document.querySelectorAll(".cat-chip").forEach(c => c.classList.remove("active"));
+        if(el) el.classList.add("active");
+        renderStore();
+    }
+
+    function filterGrid() {
+        renderStore();
+    }
+
+    function addToCart(id) {
+        const prod = storeProducts.find(p => p.id === id);
+        const existing = shoppingCart.find(c => c.id === id);
+        if (existing) existing.qty++;
+        else shoppingCart.push({ ...prod, qty: 1 });
+        refreshCartUI();
+    }
+
+    function modifyQty(id, delta) {
+        const item = shoppingCart.find(c => c.id === id);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) shoppingCart = shoppingCart.filter(c => c.id !== id);
+        refreshCartUI();
+    }
+
+    function refreshCartUI() {
+        document.getElementById("cart-counter").innerText = shoppingCart.reduce((s, i) => s + i.qty, 0);
+        const box = document.getElementById("cart-items-box");
+        const total = shoppingCart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+        if (shoppingCart.length === 0) {
+            box.innerHTML = "<p style='color: var(--text-muted); text-align:center; padding:1rem;'>Votre panier est vide.</p>";
+        } else {
+            box.innerHTML = shoppingCart.map(i => `
+                <div class="cart-item-row">
+                    <div>
+                        <strong>${i.name}</strong><br>
+                        <small style="color:var(--gold);">${i.price} DH</small>
+                    </div>
+                    <div class="qty-box">
+                        <button class="qty-btn" onclick="modifyQty(${i.id}, -1)">-</button>
+                        <span>${i.qty}</span>
+                        <button class="qty-btn" onclick="modifyQty(${i.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+        document.getElementById("cart-total-val").innerText = total;
+    }
+
+    function toggleModal(id) {
+        document.getElementById(id).classList.toggle("active");
+    }
+
+    function sendWhatsAppOrder() {
+        if (shoppingCart.length === 0) return alert("Le panier est vide !");
+        const name = document.getElementById("cli-name").value || "Non spécifié";
+        const city = document.getElementById("cli-city").value || "Non spécifié";
+        const phone = document.getElementById("cli-phone").value || "Non spécifié";
+
+        let text = `⚡ *Nouvelle commande - Electro Phone*\n\n`;
+        text += `👤 *Client :* ${name}\n📍 *Ville :* ${city}\n📞 *Téléphone :* ${phone}\n\n*Produits commandés :*\n`;
+        shoppingCart.forEach(i => {
+            text += `▪ ${i.name} (×${i.qty}) = ${i.price * i.qty} DH\n`;
+        });
+        const total = shoppingCart.reduce((s, i) => s + (i.price * i.qty), 0);
+        text += `\n💰 *Montant Total : ${total} DH*`;
+
+        window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function downloadPDFInvoice() {
+        if (shoppingCart.length === 0) return alert("Le panier est vide !");
+        document.getElementById("inv-num").innerText = "INV-" + Math.floor(100000 + Math.random() * 900000);
+        document.getElementById("inv-date").innerText = new Date().toLocaleDateString('fr-FR');
+        document.getElementById("inv-name").innerText = document.getElementById("cli-name").value || "Client comptoir";
+        document.getElementById("inv-city").innerText = document.getElementById("cli-city").value || "-";
+        document.getElementById("inv-phone").innerText = document.getElementById("cli-phone").value || "-";
+
+        document.getElementById("inv-tbody").innerHTML = shoppingCart.map(i => `
+            <tr style="border-bottom: 1px solid #ddd;">
+                <td style="padding: 6px;">${i.name}</td>
+                <td style="padding: 6px; text-align: center;">${i.qty}</td>
+                <td style="padding: 6px; text-align: right;">${i.price * i.qty} DH</td>
+            </tr>
+        `).join("");
+
+        document.getElementById("inv-total-price").innerText = shoppingCart.reduce((s, i) => s + (i.price * i.qty), 0);
+        
+        toggleModal('cart-modal');
+        toggleModal('pdf-modal');
+    }
+
+    function triggerPDFDownload() {
+        const element = document.getElementById("invoice-pdf-container");
+        const options = {
+            margin:       10,
+            filename:     'ElectroPhone-Facture.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().from(element).set(options).save();
+    }
+
+    function openAdmin() {
+        const code = prompt("Entrez le mot de passe administrateur :");
+        if (code === ADMIN_SECRET) {
+            document.getElementById("admin-panel").style.display = "block";
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (code !== null) {
+            alert("Mot de passe incorrect !");
+        }
+    }
+
+    function addNewProduct(e) {
+        e.preventDefault();
+        const name = document.getElementById("p-name").value;
+        const cat = document.getElementById("p-cat").value;
+        const price = Number(document.getElementById("p-price").value);
+        const desc = document.getElementById("p-desc").value;
+        const file = document.getElementById("p-file");
+        const url = document.getElementById("p-url").value;
+
+        const finalize = (imgSrc) => {
+            storeProducts.unshift({ id: Date.now(), name, cat, price, desc, img: imgSrc, reviews: [] });
+            persistStore();
+            renderStore();
+            e.target.reset();
+            alert("Produit enregistré avec succès !");
+        };
+
+        if (file.files && file.files[0]) {
+            const reader = new FileReader();
+            reader.onload = (ev) => finalize(ev.target.result);
+            reader.readAsDataURL(file.files[0]);
+        } else if (url) {
+            finalize(url);
+        } else {
+            finalize("https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=500&auto=format&fit=crop");
+        }
+    }
+
+    function renderAdminTableData() {
+        const tbody = document.getElementById("admin-table-body");
+        tbody.innerHTML = storeProducts.map(p => `
+            <tr>
+                <td><strong>${p.name}</strong><br><small style="color:var(--text-muted);">${p.cat}</small></td>
+                <td style="color:var(--gold); font-weight:bold;">${p.price} DH</td>
+                <td>
+                    <button class="btn-warning" onclick="updateItemPrice(${p.id})">Prix</button>
+                    <button class="btn-danger" onclick="removeProduct(${p.id})">Suppr</button>
+                </td>
+            </tr>
+        `).join("");
+    }
+
+    function removeProduct(id) {
+        if (confirm("Voulez-vous vraiment supprimer ce produit ?")) {
+            storeProducts = storeProducts.filter(p => p.id !== id);
+            persistStore();
+            renderStore();
+        }
+    }
+
+    function updateItemPrice(id) {
+        const item = storeProducts.find(p => p.id === id);
+        const val = prompt(`Entrez le nouveau prix pour (${item.name}) :`, item.price);
+        if (val && !isNaN(val)) {
+            item.price = Number(val);
+            persistStore();
+            renderStore();
+        }
+    }
+
+    renderStore();
+    refreshCartUI();
+</script>
+
+</body>
+</html>
